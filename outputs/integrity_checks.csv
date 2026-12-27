@@ -1,0 +1,12 @@
+check,bad_rows
+store_id missing from stores.csv,0
+order city differs from store city,0
+rider_id missing from riders.csv,0
+order city differs from rider city,0
+customer_id missing from customers.csv,0
+order city differs from customer city,0
+order placed before customer signup,0
+night order at a store not enabled for night,0
+"same customer, store, value and time under two order_ids",0
+delivered order with GMV of zero or less,0
+delivered order with discount above GMV,0

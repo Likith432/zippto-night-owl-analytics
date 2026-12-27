@@ -1,0 +1,4 @@
+method,duplicate_rows_found
+drop_duplicates() on every column,1133
+"Ignore timestamp and source, cities as typed",1908
+"One row per order_id, after checking copies agree",3702
