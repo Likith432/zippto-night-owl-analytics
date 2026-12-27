@@ -1,0 +1,10 @@
+table,rows,columns
+customers_clean,42000,3
+stores_clean,28,3
+riders_clean,240,2
+experiment_assignment_clean,42000,3
+orders_clean,336547,29
+delivered_orders,316981,29
+refund_orders,10005,29
+cancelled_orders,8661,29
+store_nights,896,5

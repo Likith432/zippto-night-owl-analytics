@@ -47,16 +47,20 @@ def add_time_fields(orders):
     out["parent_order_id"] = out.order_id.str.removesuffix("-R").where(is_refund)
     sale_time = out[out.status.eq("DELIVERED")].set_index("order_id").created_at_ist
     out["analysis_time_ist"] = out.created_at_ist.where(~is_refund, out.parent_order_id.map(sale_time))
-    out["is_night"] = out.analysis_time_ist.dt.hour < cfg.NIGHT_END_HOUR
+    out["is_night_order"] = out.analysis_time_ist.dt.hour < cfg.NIGHT_END_HOUR
     out["is_post_launch"] = out.analysis_time_ist >= cfg.LAUNCH
     return out
 
 
-def build(raw):
-    """Return the clean tables: delivered, refunds, cancelled and test orders."""
-    orders = add_time_fields(deduplicate(normalise(raw)))
+def split(orders):
+    """Delivered, refunds, cancelled and test orders as separate tables."""
     real = orders[~orders.is_test]
     return {"delivered_orders": real[real.status == "DELIVERED"],
             "refund_orders": real[real.status == "REFUNDED"],
             "cancelled_orders": real[real.status == "CANCELLED"],
             "test_orders": orders[orders.is_test]}
+
+
+def build(raw):
+    """Raw rows to the four clean tables."""
+    return split(add_time_fields(deduplicate(normalise(raw))))

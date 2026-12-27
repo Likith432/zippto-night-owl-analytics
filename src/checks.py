@@ -21,7 +21,7 @@ def validate(raw, tables):
         "exactly four cities": d.city.nunique() == 4,
         "every refund has a delivered sale": r.parent_order_id.isin(d.order_id).all(),
         "no refund exceeds its sale": (refunded <= sales.gmv.reindex(refunded.index) + 0.01).all(),
-        "no night orders before launch": not (d.is_night & ~d.is_post_launch).any(),
+        "no night orders before launch": not (d.is_night_order & ~d.is_post_launch).any(),
     }
     return pd.DataFrame({"check": results.keys(),
                          "result": ["PASS" if ok else "FAIL" for ok in results.values()]})
@@ -40,9 +40,29 @@ def integrity(tables):
     stores = read("stores")
     night_stores = stores[stores.night_enabled].store_id
     bad["order placed before customer signup"] = (d.created_at_ist.dt.normalize() < d.customer_id.map(signup)).sum()
-    bad["night order at a store not enabled for night"] = (d.is_night & ~d.store_id.isin(night_stores)).sum()
+    bad["night order at a store not enabled for night"] = (d.is_night_order & ~d.store_id.isin(night_stores)).sum()
     bad["same customer, store, value and time under two order_ids"] = d.duplicated(
         ["customer_id", "store_id", "gmv", "created_at_ist"]).sum()
     bad["delivered order with GMV of zero or less"] = (d.gmv <= 0).sum()
     bad["delivered order with discount above GMV"] = (d.discount > d.gmv).sum()
     return pd.DataFrame({"check": bad.keys(), "bad_rows": [int(v) for v in bad.values()]})
+
+
+def validate_pipeline(tables):
+    """Checks on the tables that the margin and experiment analysis will rely on."""
+    d, nights = tables["delivered_orders"], tables["store_nights"]
+    stores, experiment = tables["stores_clean"], tables["experiment_assignment_clean"]
+    night = d[d.is_night_order & d.is_post_launch]
+    fee = night.groupby("experiment_group").delivery_fee
+    results = {
+        "one experiment group per customer": experiment.customer_id.is_unique,
+        "every delivered order has an experiment group": d.experiment_group.notna().all(),
+        "free-delivery group paid no night fee": fee.max()["free_delivery"] == 0,
+        "control group paid the night fee": fee.min()["control"] > 0,
+        "every delivered order has an hour band": d.hour_band.notna().all(),
+        "net GMV is never negative": (d.net_gmv >= -0.01).all(),
+        "store-night grid is complete": len(nights) == stores.night_enabled.sum() * nights.order_date_ist.nunique(),
+        "store-night orders equal night orders": nights.night_orders.sum() == len(night),
+    }
+    return pd.DataFrame({"check": results.keys(),
+                         "result": ["PASS" if ok else "FAIL" for ok in results.values()]})

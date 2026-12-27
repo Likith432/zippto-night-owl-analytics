@@ -8,8 +8,9 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
     .venv\Scripts\activate          # Windows
     source .venv/bin/activate       # Mac or Linux
     pip install -r requirements.txt
-    python run_audit.py
-    jupyter notebook notebooks/01_data_quality_audit.ipynb
+    python run_audit.py             # data quality report
+    python run_pipeline.py          # analysis-ready tables
+    jupyter notebook notebooks
 
 ## Layout
 
@@ -18,10 +19,12 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
 | data/raw | Supplied files, never edited |
 | src/config.py | Paths and business rules |
 | src/cleaning.py | Time zones, city spellings, duplicates, test and refund rows |
+| src/features.py | Analysis columns and the store-night table |
 | src/checks.py | Pass/fail and integrity checks |
 | src/audit.py | Before/after counts and impact of each fix |
+| docs/data_dictionary.md | Tables and added columns |
 | notebooks | Exploration with charts |
-| outputs, data/processed | Created by run_audit.py |
+| outputs, data/processed | Created by the run scripts |
 
 ## Cleaning decisions
 

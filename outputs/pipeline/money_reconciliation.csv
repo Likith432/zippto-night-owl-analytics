@@ -1,0 +1,7 @@
+part,gmv,discount,delivery_fee
+raw,183089049.26,3860825.79,4845055.0
+duplicate_copies,1986884.94,40055.23,52600.0
+delivered_orders,179631206.2,3707360.81,4654295.0
+refund_orders,-3374553.45,0.0,0.0
+cancelled_orders,4844611.57,102744.98,125020.0
+test_orders,900.0,10664.77,13140.0

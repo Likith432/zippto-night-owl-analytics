@@ -21,6 +21,13 @@
 | Separate refunds | 10005 | 325642 |
 | Separate cancelled | 8661 | 316981 |
 
+## Missing values
+
+| column | CANCELLED | DELIVERED | REFUNDED | how_handled |
+|---|---|---|---|---|
+| promo_code | 7183 | 263588 | 10128 | No promo used. Left blank. |
+| delivered_minutes | 8793 | 0 | 10128 | Never delivered (cancelled) or a refund row. Not imputed. |
+
 ## Duplicate detection methods
 
 | method | duplicate_rows_found |

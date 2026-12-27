@@ -1,0 +1,18 @@
+check,result
+order_id is unique,PASS
+rows reconcile to the raw file,PASS
+money reconciles to the raw file,PASS
+no test orders in delivered,PASS
+no missing delivery time on delivered orders,PASS
+exactly four cities,PASS
+every refund has a delivered sale,PASS
+no refund exceeds its sale,PASS
+no night orders before launch,PASS
+one experiment group per customer,PASS
+every delivered order has an experiment group,PASS
+free-delivery group paid no night fee,PASS
+control group paid the night fee,PASS
+every delivered order has an hour band,PASS
+net GMV is never negative,PASS
+store-night grid is complete,PASS
+store-night orders equal night orders,PASS

@@ -37,6 +37,17 @@ def row_waterfall(raw, tables):
     return out
 
 
+def missing_values(raw):
+    """Blank cells per column, split by status, so each gap has an explanation."""
+    blank = raw.isna().groupby(raw.status).sum().T
+    blank = blank[blank.sum(axis=1) > 0]
+    meaning = {"promo_code": "No promo used. Left blank.",
+               "delivered_minutes": "Never delivered (cancelled) or a refund row. Not imputed."}
+    out = blank.rename_axis("column").reset_index()
+    out["how_handled"] = out.column.map(meaning)
+    return out
+
+
 def dedup_methods(raw):
     """Why a plain drop_duplicates() is not enough."""
     business = [c for c in raw.columns if c not in ("created_at", "source_system")]

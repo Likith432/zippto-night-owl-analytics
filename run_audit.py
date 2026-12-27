@@ -22,6 +22,7 @@ def main():
     sections = [
         ("Issues and fixes (M1)", "issue_summary", audit.issue_summary(raw, tables)),
         ("Raw rows to delivered orders", "row_waterfall", audit.row_waterfall(raw, tables)),
+        ("Missing values", "missing_values", audit.missing_values(raw)),
         ("Duplicate detection methods", "dedup_methods", audit.dedup_methods(raw)),
         ("City spellings", "city_labels", audit.city_labels(raw)),
         ("Validation checks", "validation_checks", validate(raw, tables)),
@@ -29,17 +30,15 @@ def main():
         ("What changes if a fix is skipped", "cleaning_impact", audit.cleaning_impact(raw)),
     ]
 
-    cfg.OUTPUTS.mkdir(exist_ok=True)
-    cfg.PROCESSED.mkdir(parents=True, exist_ok=True)
+    out = cfg.OUTPUTS / "data_quality"
+    out.mkdir(parents=True, exist_ok=True)
     report = ["# Data quality audit"]
     for title, name, frame in sections:
-        frame.to_csv(cfg.OUTPUTS / f"{name}.csv", index=False)
+        frame.to_csv(out / f"{name}.csv", index=False)
         report += [f"## {title}", markdown(frame)]
-    (cfg.OUTPUTS / "data_quality_report.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
-    for name, table in tables.items():
-        table.to_csv(cfg.PROCESSED / f"{name}.csv", index=False)
+    (out / "data_quality_report.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
 
-    checks = sections[4][2]
+    checks = next(frame for _, name, frame in sections if name == "validation_checks")
     failed = checks[checks.result == "FAIL"]
     if len(failed):
         sys.exit(failed.to_string(index=False))
@@ -47,7 +46,7 @@ def main():
     print(f"Delivered orders after cleaning: {len(tables['delivered_orders']):,}")
     print(f"Duplicate rows removed: {raw.order_id.duplicated().sum():,}")
     print(f"UTC raw rows: {raw.created_at.str.endswith('Z').sum():,}")
-    print("Report: outputs/data_quality_report.md")
+    print("Report: outputs/data_quality/data_quality_report.md")
 
 
 if __name__ == "__main__":
