@@ -12,6 +12,7 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
     python run_pipeline.py          # analysis-ready tables
     python run_sql.py               # the 12 answers
     python run_economics.py         # unit economics
+    python run_experiment.py        # free delivery experiment
     jupyter notebook notebooks
 
 ## Layout
@@ -26,6 +27,8 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
 | src/audit.py | Before/after counts and impact of each fix |
 | sql | Schema, one query per question, unit economics, sensitivity |
 | src/economics.py | Break-even, day-night gap, scenarios, uncertainty, charts |
+| src/experiment.py, src/experiment_report.py | Randomisation checks, effects, novelty |
+| reports/experiment.md | **Should free delivery stay?** |
 | reports/unit_economics.md | **Are night orders margin-positive?** |
 | src/answers.py, src/verify.py | Answer table, and a pandas cross-check of the SQL |
 | reports/answers.md | **The 12 answers with queries** |

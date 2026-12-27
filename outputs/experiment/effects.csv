@@ -1,0 +1,7 @@
+metric,role,control,free_delivery,difference,ci_low,ci_high,p_value,lift_pct,p_holm
+Night conversion,primary,0.21175,0.215281,0.003531,-0.00430719,0.0113692,0.377279,1.66753,0.754559
+Night orders per user,primary,0.650129,0.746706,0.0965767,0.06696,0.126193,1.66098e-10,14.855,4.98293e-10
+Night AOV (Rs),primary,474.543,475.536,0.993219,-4.03406,6.24386,0.708,0.2093,0.754559
+Night contribution per user (Rs),primary,40.2984,27.8211,-12.4774,-14.1554,-10.7993,5.50278e-48,-30.9625,2.20111e-47
+Day orders per user,guardrail,3.4213,3.45393,0.0326299,-0.0259775,0.0912373,0.27517,0.953728,
+All-hours contribution per user (Rs),guardrail,371.836,364.371,-7.46503,-13.7721,-1.15795,0.0203525,-2.00762,
