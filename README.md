@@ -11,6 +11,7 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
     python run_audit.py             # data quality report
     python run_pipeline.py          # analysis-ready tables
     python run_sql.py               # the 12 answers
+    python run_economics.py         # unit economics
     jupyter notebook notebooks
 
 ## Layout
@@ -23,7 +24,9 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
 | src/features.py | Analysis columns and the store-night table |
 | src/checks.py | Pass/fail and integrity checks |
 | src/audit.py | Before/after counts and impact of each fix |
-| sql | Schema, one query per question, sensitivity checks |
+| sql | Schema, one query per question, unit economics, sensitivity |
+| src/economics.py | Break-even, day-night gap, scenarios, uncertainty, charts |
+| reports/unit_economics.md | **Are night orders margin-positive?** |
 | src/answers.py, src/verify.py | Answer table, and a pandas cross-check of the SQL |
 | reports/answers.md | **The 12 answers with queries** |
 | docs/data_dictionary.md | Tables and added columns |

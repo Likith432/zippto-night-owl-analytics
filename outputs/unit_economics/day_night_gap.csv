@@ -1,0 +1,6 @@
+line,day_per_order,night_per_order,effect_on_night_vs_day
+goods_margin,123.99,102.13,-21.85
+delivery_fees,15.0,11.58,-3.42
+rider_cost,34.81,58.0,-23.19
+packaging_cost,7.0,7.0,0.0
+store_cost,0.0,70.23,-70.23

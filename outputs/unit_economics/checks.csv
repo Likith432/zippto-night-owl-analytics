@@ -1,0 +1,6 @@
+check,result
+statement lines add up to contribution,PASS
+per order figures equal question 6,PASS
+every store-night cost is allocated,PASS
+hour band x city cells add up to the total,PASS
+stores add up to the night total,PASS

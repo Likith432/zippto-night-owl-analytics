@@ -38,3 +38,17 @@ SELECT o.*,
 FROM fact_orders o
 JOIN rider_cost r ON r.hour = o.order_hour
 CROSS JOIN cost_sheet k;
+
+-- Contribution per order after the store cost.
+-- Cost sheet: a store-night's cost is spread over that store-night's night orders.
+CREATE VIEW order_contribution AS
+SELECT e.*,
+       CASE WHEN e.is_night THEN 'night' ELSE 'day' END AS period,
+       CASE WHEN e.order_hour < 4 THEN 'Night (00-04)' WHEN e.order_hour < 12 THEN 'Morning (06-12)'
+            WHEN e.order_hour < 17 THEN 'Afternoon (12-17)' ELSE 'Evening (17-24)' END AS hour_band,
+       coalesce(s.store_cost / s.night_orders, 0) AS allocated_store_cost,
+       e.net_revenue - e.rider_cost - e.packaging_cost - coalesce(s.store_cost / s.night_orders, 0) AS contribution
+FROM order_economics e
+LEFT JOIN store_nights s
+       ON e.is_night AND s.store_id = e.store_id AND s.order_date_ist = e.order_date
+WHERE e.is_post_launch;
