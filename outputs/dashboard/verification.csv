@@ -1,0 +1,19 @@
+metric,dashboard,sql,match
+delivered orders (Q1),316981.0,316981.0,True
+night AOV (Q4),475.08,475.08,True
+day AOV (Q4),575.3,575.3,True
+night on-time % (Q5),80.31,80.31,True
+night CM per order (Q6),-21.52,-21.52,True
+day CM per order (Q6),97.17,97.17,True
+night repeat % (Q8),85.72,85.72,True
+night share % (Q3),16.89,16.89,True
+night refund % (Q9),2.72,2.72,True
+day refund % (Q9),1.81,1.81,True
+Bengaluru net GMV (Q2),32123771.74,32123771.74,True
+Mumbai net GMV (Q2),29164027.49,29164027.49,True
+Gurugram net GMV (Q2),17017372.66,17017372.66,True
+Hyderabad net GMV (Q2),16815852.52,16815852.52,True
+Hyderabad night CM per order (Q7),-52.14,-52.14,True
+Gurugram night CM per order (Q7),-50.65,-50.65,True
+Mumbai night CM per order (Q7),-9.41,-9.41,True
+Bengaluru night CM per order (Q7),-1.77,-1.77,True

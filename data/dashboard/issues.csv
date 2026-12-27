@@ -1,0 +1,7 @@
+issue,raw_rows_affected,fix,count_before,count_after
+Duplicate order rows,3702,Keep one row per order_id,340249,336547
+UTC timestamps (raw rows),102224,Add 5h30m,102224,0
+Non-standard city spellings (raw rows),102359,Map to 4 cities,13,4
+Test orders (raw rows),917,Exclude,900,0
+"Refund rows, negative GMV (raw rows)",10128,Separate and link to the sale,10005,0
+"Cancelled rows, non-test (raw rows)",8762,Exclude from delivered,8661,0

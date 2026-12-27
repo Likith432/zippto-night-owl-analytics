@@ -1,0 +1,6 @@
+city,night_cm_per_order,ci_low,ci_high,pct_of_resamples_loss_making
+All cities,-21.52,-22.74,-20.29,100.0
+Bengaluru,-1.77,-3.43,-0.07,97.9
+Gurugram,-50.65,-53.18,-48.24,100.0
+Hyderabad,-52.14,-56.48,-47.93,100.0
+Mumbai,-9.41,-11.08,-7.83,100.0

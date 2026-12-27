@@ -58,8 +58,12 @@ def scenarios(night, stores, free_orders, fee):
 
 def uncertainty(con, draws=2000):
     """95% interval for night contribution per order, resampling whole nights."""
-    d = con.execute("""SELECT order_date, city, count(*) AS n, sum(contribution) AS total
-                       FROM order_contribution WHERE is_night GROUP BY ALL ORDER BY 1, 2""").df()
+    return resample_nights(con.execute("""SELECT order_date, city, count(*) AS n, sum(contribution) AS total
+                       FROM order_contribution WHERE is_night GROUP BY ALL ORDER BY 1, 2""").df(), draws)
+
+
+def resample_nights(d, draws=2000):
+    """d has one row per night and city: order_date, city, n (orders), total (contribution)."""
     n = d.pivot(index="order_date", columns="city", values="n")
     total = d.pivot(index="order_date", columns="city", values="total")
     picks = np.random.default_rng(SEED).integers(0, len(n), (draws, len(n)))
