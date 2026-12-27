@@ -1,0 +1,6 @@
+model,mae,wape_pct,bias
+Exponential smoothing,15.024850,2.946324,2.445163
+Mean of last 14 nights,16.024943,3.142439,6.301587
+Same weekday last week,20.301587,3.981075,0.015873
+"Weekday mean, last 4 weeks",22.480159,4.408286,18.892857
+Linear trend,33.711309,6.610678,-29.876947

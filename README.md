@@ -1,6 +1,7 @@
 # Zippto Night Owl: are late-night orders making or losing money?
 
-Cleans about 340,000 raw order rows and shows the evidence for each cleaning decision (requirement M1).
+An 8-week night delivery launch at a 10-minute grocery app, judged from about 340,000 raw order rows:
+cleaning, SQL answers, unit economics, a randomised experiment and a dashboard.
 
 ## Result
 
@@ -19,12 +20,17 @@ The dashboard data is committed in data/dashboard, so nothing needs building fir
 
 ## Rebuild and check everything
 
+    python run_all.py               # all the steps below, in order
+
+One step at a time:
+
     python run_audit.py             # data quality report
     python run_pipeline.py          # analysis-ready tables
     python run_sql.py               # the 12 answers
     python run_economics.py         # unit economics
     python run_experiment.py        # free delivery experiment
     python run_dashboard_data.py    # dashboard data, checked against the SQL answers
+    python run_bonus.py             # bonus analyses
     jupyter notebook notebooks
 
 ## Dashboard pages
@@ -38,6 +44,9 @@ The dashboard data is committed in data/dashboard, so nothing needs building fir
 | Customers and delivery | Is night a habit? Is delivery reliable? |
 | Free delivery test | Did it pay, did the effect last, could it be wrong? |
 | Data and definitions | Can the numbers be trusted? |
+| Night users by day | Do night users also order more by day? (bonus) |
+| 4-week forecast | How many night orders next, and is that enough? (bonus) |
+| Ask the data | Plain-English questions, rule-based (bonus) |
 
 Filters (week, city, hour band, experiment group) apply across pages. Where a figure must not be
 filtered (the decision, the randomised test), the page says so.
@@ -63,6 +72,8 @@ filtered (the decision, the randomised test), the page says so.
 | reports/unit_economics.md | **Are night orders margin-positive?** |
 | src/answers.py, src/verify.py | Answer table, and a pandas cross-check of the SQL |
 | reports/answers.md | **The 12 answers with queries** |
+| src/daytime.py, src/forecast.py, src/ask.py | The three bonus analyses |
+| reports/bonus.md | Bonus findings |
 | docs/data_dictionary.md | Tables and added columns |
 | notebooks | Exploration with charts |
 | outputs, data/processed | Created by the run scripts |

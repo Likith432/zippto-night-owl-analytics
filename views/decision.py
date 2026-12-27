@@ -1,7 +1,7 @@
 import streamlit as st
 
-from metrics import rupees
-from ui import LOSS, callout, cards, page_header, section, steps, table
+from metrics import rupees, store_scorecard
+from ui import LOSS, callout, cards, load_orders, load_store_nights, page_header, section, steps, table
 
 page_header("Decision", "Are late-night orders making or losing money?")
 
@@ -11,6 +11,12 @@ summary = table("experiment_summary").iloc[0]
 policy = table("fee_scenarios").set_index("policy").night_contribution_rs
 spread = table("uncertainty").set_index("city")
 worst = spread.drop("All cities").nsmallest(2, "night_cm_per_order").index.tolist()
+orders = load_orders()
+since_launch = (orders[orders.is_night].week_start.min(), orders.week_start.max())
+stores = store_scorecard(orders, load_store_nights(), since_launch, [])
+covering = int((stores.total_contribution >= 0).sum())
+volume = table("breakeven").set_index("lever").loc["Night orders per store-night"]
+as_run, no_free = policy["As run (half free)"], policy["Nobody gets free delivery"]
 
 callout("Losing money. Do not expand night delivery as it runs today, and end blanket free delivery.",
         "All cities, 8 weeks since the 28 September launch.", LOSS)
@@ -24,9 +30,13 @@ cards([
 ])
 
 section("Next 30 days")
-steps(["Charge the night delivery fee again.",
-       f"Review {worst[0]} and {worst[1]} night stores first.",
-       "Raise night order volume and cut night rider cost."])
+steps([f"Charge the night delivery fee to everyone. Over these 8 weeks that meant about "
+       f"{rupees(no_free - as_run, True)} less loss.",
+       f"Put {worst[0]} and {worst[1]} night stores on notice: only {covering} of {len(stores)} "
+       "night stores covered its cost.",
+       f"Set a 30-day target per store. Today it averages {volume.today:.0f} night orders a night; "
+       f"break-even needs {volume.needed_to_break_even:.0f}.",
+       "Keep a store open at night only if it is closing that gap."])
 st.caption("Risk: only 8 weeks of data, and closing nights could also cost some day orders.")
 
 section("Explore the evidence")

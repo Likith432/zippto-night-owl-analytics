@@ -31,7 +31,7 @@ def week_label(week):
     return f"Week {weeks.index(week) + 1} · {week:%d %b} – {week + pd.Timedelta(days=6):%d %b}"
 
 
-pages = st.navigation([
+main_pages = [
     st.Page("views/decision.py", title="Decision", icon=":material/gavel:", default=True),
     st.Page("views/performance.py", title="Key figures", icon=":material/dashboard:"),
     st.Page("views/economics.py", title="Economics", icon=":material/payments:"),
@@ -39,7 +39,14 @@ pages = st.navigation([
     st.Page("views/customers.py", title="Customers", icon=":material/group:"),
     st.Page("views/experiment.py", title="Experiment", icon=":material/science:"),
     st.Page("views/data.py", title="Data", icon=":material/verified:"),
-], position="top")
+]
+bonus_pages = [
+    st.Page("views/night_users.py", title="Night users by day", icon=":material/wb_sunny:"),
+    st.Page("views/outlook.py", title="4-week forecast", icon=":material/trending_up:"),
+    st.Page("views/ask_data.py", title="Ask the data", icon=":material/chat:"),
+]
+pages = st.navigation({"": main_pages, "Bonus": bonus_pages}, position="top")
+FULL_DATA = ["Decision", "Data"] + [p.title for p in bonus_pages]     # pages that ignore filters
 
 # The filters live here, so they stay the same when you change page
 launch = weeks.index(cfg.LAUNCH)
@@ -54,7 +61,7 @@ for name, default in zip(names, defaults):
     st.session_state[key[name]] = st.session_state.get(key[name], default)
 
 side = st.sidebar
-if pages.title in ("Decision", "Data"):
+if pages.title in FULL_DATA:
     side.info("This page always uses the full data. Filters appear on the analysis pages.")
 else:
     side.markdown("#### Filters")
@@ -72,7 +79,7 @@ def pills(label, options, name, shown=str):
     side.pills(label, options, selection_mode="multi", format_func=shown, key=key[name])
 
 
-if pages.title not in ("Decision", "Data"):
+if pages.title not in FULL_DATA:
     side.caption(f"{span[0]:%d %b} – {span[1] + pd.Timedelta(days=6):%d %b %Y} · "
                  f"{weeks.index(span[1]) - weeks.index(span[0]) + 1} weeks")
     pills("City", sorted(data.city.unique()), "city")

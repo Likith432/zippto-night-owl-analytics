@@ -1,0 +1,5 @@
+estimate,day_orders_per_week,ci_low,ci_high
+1. Simple gap in weekly day orders since launch,-0.000296,-0.009990,0.009398
+2. Same gap before night delivery existed,0.004998,-0.004179,0.014175
+3. Difference in the change (difference-in-differences),-0.005294,-0.013768,0.003181
+4. Gap between customers with similar pre-launch activity,-0.004333,-0.012304,0.003638
