@@ -2,8 +2,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from metrics import breakdown, store_scorecard
-from ui import (views, LOSS, NIGHT, PERIOD_COLOURS, chart, filters, load_orders, load_store_nights, page_header, section,
+from metrics import WATCH_AT, breakdown, store_actions, store_scorecard
+from ui import (views, cards, LOSS, NIGHT, PERIOD_COLOURS, chart, filters, load_orders, load_store_nights, page_header, section,
                 selection, show, with_period)
 
 page_header("Cities and stores", "Where should the business act first?")
@@ -26,13 +26,23 @@ if view == "Store break-even":
                            mode="markers", marker=dict(symbol="line-ew-open", size=26, color=LOSS))
         figure.update_layout(title=f"{int((score.total_contribution > 0).sum())} of {len(score)} night stores made money")
         chart(figure)
-        show(score[["store_id", "city", "orders_per_night", "breakeven_orders_per_night", "cm_per_order",
-                    "total_contribution"]],
-             {"store_id": "Store", "city": "City", "orders_per_night": "Orders / night",
-              "breakeven_orders_per_night": "Break-even / night", "cm_per_order": "Contribution / order",
-              "total_contribution": "Total contribution"},
-             number=["Orders / night", "Break-even / night"], money=["Contribution / order", "Total contribution"],
+        section("What to do with each store",
+                f"Keep if it covers its cost. Watch if it has {WATCH_AT:.0%} or more of break-even volume. "
+                "Otherwise review for closure.")
+        plan = store_actions(score)
+        cards([(label, f"{(plan.action == label).sum()} stores", note) for label, note in
+               [("Keep open", "Covers its cost"), ("Watch: 30-day target", "Close enough to fix"),
+                ("Review for closure", "Far from break-even")]], small=True)
+        columns = {"store_id": "Store", "city": "City", "action": "Action", "orders_per_night": "Orders / night",
+                   "breakeven_orders_per_night": "Break-even / night", "extra_orders_needed": "Extra orders / night",
+                   "cm_per_order": "Contribution / order", "total_contribution": "Total contribution"}
+        show(plan[list(columns)], columns,
+             number=["Orders / night", "Break-even / night", "Extra orders / night"],
+             money=["Contribution / order", "Total contribution"],
              signed=["Contribution / order", "Total contribution"])
+        st.download_button("Download action list (CSV)", plan[list(columns)].rename(columns=columns).to_csv(index=False),
+                           "night_store_actions.csv", "text/csv", icon=":material/download:")
+        st.caption("Closing a store also loses its orders and may cost some day orders, which this does not measure.")
 else:
     section("Drill down", "City → store → day → orders")
     one, two, three = st.columns(3)

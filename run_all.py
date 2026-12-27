@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STEPS = ["run_audit", "run_pipeline", "run_sql", "run_economics", "run_experiment",
-         "run_dashboard_data", "run_bonus"]
+         "run_dashboard_data", "run_bonus", "run_report"]
 
 for step in STEPS:
     print(f"\n=== {step} ===", flush=True)

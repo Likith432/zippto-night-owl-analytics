@@ -8,6 +8,8 @@ cleaning, SQL answers, unit economics, a randomised experiment and a dashboard.
 Night delivery loses ₹21.52 per order (day earns ₹97.17). Free delivery lifted night orders 14.85% but
 needed 66% to break even, so it should not be rolled out. Details are on the dashboard's first page.
 
+**Report:** [Zippto_Night_Owl_Report.pdf](Zippto_Night_Owl_Report.pdf) (CFO memo on page 1)
+
 ## Run the dashboard
 
     python -m venv .venv
@@ -31,6 +33,7 @@ One step at a time:
     python run_experiment.py        # free delivery experiment
     python run_dashboard_data.py    # dashboard data, checked against the SQL answers
     python run_bonus.py             # bonus analyses
+    python run_report.py            # submission PDF
     jupyter notebook notebooks
 
 ## Dashboard pages

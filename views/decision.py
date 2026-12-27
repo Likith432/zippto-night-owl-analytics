@@ -1,7 +1,7 @@
 import streamlit as st
 
-from metrics import rupees, store_scorecard
-from ui import LOSS, callout, cards, load_orders, load_store_nights, page_header, section, steps, table
+from metrics import rupees, store_actions, store_scorecard
+from ui import LOSS, callout, cards, load_orders, load_store_nights, page_header, section, show, steps, table
 
 page_header("Decision", "Are late-night orders making or losing money?")
 
@@ -32,12 +32,19 @@ cards([
 section("Next 30 days")
 steps([f"Charge the night delivery fee to everyone. Over these 8 weeks that meant about "
        f"{rupees(no_free - as_run, True)} less loss.",
-       f"Put {worst[0]} and {worst[1]} night stores on notice: only {covering} of {len(stores)} "
-       "night stores covered its cost.",
+       f"Pause night delivery in {worst[0]} and {worst[1]} for 30 days and track day orders. Only {covering} "
+       f"of {len(stores)} night stores covered its cost.",
        f"Set a 30-day target per store. Today it averages {volume.today:.0f} night orders a night; "
        f"break-even needs {volume.needed_to_break_even:.0f}.",
        "Keep a store open at night only if it is closing that gap."])
 st.caption("Risk: only 8 weeks of data, and closing nights could also cost some day orders.")
+
+section("Store action list", "Watch = loses money but has at least 85% of the orders it needs")
+show(store_actions(stores)[["store_id", "city", "orders_per_night", "breakeven_orders_per_night",
+                            "cm_per_order", "action"]],
+     {"store_id": "Store", "city": "City", "orders_per_night": "Orders per night",
+      "breakeven_orders_per_night": "Needed", "cm_per_order": "Margin per order", "action": "Action"},
+     money=["Margin per order"], number=["Orders per night", "Needed"], signed=["Margin per order"])
 
 section("Explore the evidence")
 one, two, three = st.columns(3)

@@ -60,6 +60,19 @@ def store_scorecard(orders, store_nights, weeks, cities):
     return out.sort_values("total_contribution")
 
 
+WATCH_AT = 0.8      # a judgement call: within 20% of break-even volume is worth one more try
+
+
+def store_actions(score):
+    """Keep, watch or review each night store, from how close it is to break-even volume."""
+    reached = score.orders_per_night / score.breakeven_orders_per_night
+    action = pd.Series("Review for closure", index=score.index)
+    action[reached >= WATCH_AT] = "Watch: 30-day target"
+    action[score.total_contribution >= 0] = "Keep open"
+    gap = (score.breakeven_orders_per_night - score.orders_per_night).clip(lower=0)
+    return score.assign(action=action, extra_orders_needed=gap)
+
+
 def rupees(value, short=False):
     if pd.isna(value):
         return "–"
@@ -80,3 +93,12 @@ def gap_steps(night, day):
              "Packaging": lambda k: -k["packaging_cost"] / k["orders"],
              "Store cost": lambda k: -k["store_cost"] / k["orders"]}
     return pd.DataFrame([(name, f(night) - f(day)) for name, f in lines.items()], columns=["line", "change"])
+
+
+def store_actions(scorecard):
+    """Keep, watch or close each night store. The 85% line for "watch" is a judgement call."""
+    reach = scorecard.orders_per_night / scorecard.breakeven_orders_per_night
+    action = pd.Series("Close or fix", index=scorecard.index)
+    action[reach >= 0.85] = "Watch"
+    action[scorecard.total_contribution >= 0] = "Keep"
+    return scorecard.assign(reach_pct=100 * reach, action=action)
