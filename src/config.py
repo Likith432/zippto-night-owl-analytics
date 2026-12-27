@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 OUTPUTS = ROOT / "outputs"
+REPORTS = ROOT / "reports"
 
 LAUNCH = pd.Timestamp("2026-09-28")                 # IST
 IST_OFFSET = pd.Timedelta(hours=5, minutes=30)

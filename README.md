@@ -10,6 +10,7 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
     pip install -r requirements.txt
     python run_audit.py             # data quality report
     python run_pipeline.py          # analysis-ready tables
+    python run_sql.py               # the 12 answers
     jupyter notebook notebooks
 
 ## Layout
@@ -22,6 +23,9 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
 | src/features.py | Analysis columns and the store-night table |
 | src/checks.py | Pass/fail and integrity checks |
 | src/audit.py | Before/after counts and impact of each fix |
+| sql | Schema, one query per question, sensitivity checks |
+| src/answers.py, src/verify.py | Answer table, and a pandas cross-check of the SQL |
+| reports/answers.md | **The 12 answers with queries** |
 | docs/data_dictionary.md | Tables and added columns |
 | notebooks | Exploration with charts |
 | outputs, data/processed | Created by the run scripts |
@@ -35,3 +39,4 @@ Cleans about 340,000 raw order rows and shows the evidence for each cleaning dec
 | Test orders excluded | Flagged is_test, and IDs start with T. |
 | Refunds take the sale's time | Otherwise a refund could move between night and day. |
 | Cancelled orders excluded | Not delivered. |
+| Contribution margin does not deduct refunds | The cost sheet formula does not list them. The stricter reading is in reports/answers.md. |
