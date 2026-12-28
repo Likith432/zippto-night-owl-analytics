@@ -15,7 +15,7 @@ from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Prefo
 
 import config as cfg
 from cleaning import read, standard_city
-from metrics import breakdown, kpis, rupees, store_actions, store_scorecard
+from metrics import WATCH_AT, breakdown, kpis, rupees, store_actions, store_scorecard
 
 DATA = cfg.ROOT / "data" / "dashboard"
 PDF = cfg.ROOT / "Zippto_Night_Owl_Report.pdf"
@@ -176,7 +176,7 @@ def memo(f, t):
         *bullets([
             f"<b>Night loses money.</b> {rupees(n['cm_per_order'])} per order ({rupees(n['contribution'], True)} in "
             f"total), against {rupees(f['d']['cm_per_order'])} by day. An order covers its rider and packaging "
-            f"({rupees(before_store)} left over) but not the store's ₹2,300 a night. Only {count.get('Keep', 0)} "
+            f"({rupees(before_store)} left over) but not the store's ₹2,300 a night. Only {count.get('Keep open', 0)} "
             f"of {len(f['stores'])} night stores made money.",
             f"<b>Free delivery did not pay.</b> Night orders rose {freq.lift_pct:.1f}%, but {s.breakeven_lift_pct:.0f}% "
             f"was needed. Across all hours it cost {rupees(abs(total.incremental_rs), True)} (95% range "
@@ -300,7 +300,7 @@ def rest(f, t, dashboard):
         elif line and not line.startswith("#"):
             blocks.append(p(line))
     return [p("5. Store action list", H1),
-            p("Watch = loses money but has at least 85% of the orders it needs. The 85% line is a judgement call."),
+            p(f"Watch = loses money but has at least {WATCH_AT:.0%} of the orders it needs. That line is a judgement call."),
             grid(action),
             p("6. Dashboard", H1),
             p(f"Live dashboard: {dashboard}"), p(f"Code, SQL and notebooks: {REPO}"),

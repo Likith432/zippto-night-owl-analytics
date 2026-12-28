@@ -1,6 +1,6 @@
 import streamlit as st
 
-from metrics import rupees, store_actions, store_scorecard
+from metrics import WATCH_AT, rupees, store_actions, store_scorecard
 from ui import LOSS, callout, cards, load_orders, load_store_nights, page_header, section, show, steps, table
 
 page_header("Decision", "Are late-night orders making or losing money?")
@@ -39,7 +39,7 @@ steps([f"Charge the night delivery fee to everyone. Over these 8 weeks that mean
        "Keep a store open at night only if it is closing that gap."])
 st.caption("Risk: only 8 weeks of data, and closing nights could also cost some day orders.")
 
-section("Store action list", "Watch = loses money but has at least 85% of the orders it needs")
+section("Store action list", f"Watch = loses money but has at least {WATCH_AT:.0%} of the orders it needs")
 show(store_actions(stores)[["store_id", "city", "orders_per_night", "breakeven_orders_per_night",
                             "cm_per_order", "action"]],
      {"store_id": "Store", "city": "City", "orders_per_night": "Orders per night",

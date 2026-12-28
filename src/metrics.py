@@ -93,12 +93,3 @@ def gap_steps(night, day):
              "Packaging": lambda k: -k["packaging_cost"] / k["orders"],
              "Store cost": lambda k: -k["store_cost"] / k["orders"]}
     return pd.DataFrame([(name, f(night) - f(day)) for name, f in lines.items()], columns=["line", "change"])
-
-
-def store_actions(scorecard):
-    """Keep, watch or close each night store. The 85% line for "watch" is a judgement call."""
-    reach = scorecard.orders_per_night / scorecard.breakeven_orders_per_night
-    action = pd.Series("Close or fix", index=scorecard.index)
-    action[reach >= 0.85] = "Watch"
-    action[scorecard.total_contribution >= 0] = "Keep"
-    return scorecard.assign(reach_pct=100 * reach, action=action)
